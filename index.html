@@ -48,6 +48,7 @@ h2 { font-size:26px; line-height:1.2; margin:0 0 6px }
 .cell .stop { font-size:12px; color:var(--sub); padding:6px 8px 0 }
 .cell .hex { font-size:13px; padding:0 8px 8px }
 .tip { color:var(--sub); font-size:14px; margin:0 0 14px }
+.mobile-tip { display:none; color:var(--ink); background:#FFF2EB; border-radius:10px; padding:10px 14px } .share .mobile-tip { display:block }
 .fonts { border:1px solid var(--rule); border-radius:16px; padding:18px 20px }
 .fonts p { margin:0 0 6px }
 #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:#000; color:#fff; padding:12px 20px; border-radius:999px; font-weight:700; opacity:0; pointer-events:none; transition:.2s; display:flex; gap:10px; align-items:center }
@@ -78,6 +79,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
 <nav><a href="#logo">標準版 logo</a><a href="#full">完整版 logo</a><a href="#badge">圓形徽章與社群頭貼</a><a href="#bear">吉祥物　東東熊</a><a href="#type">字標</a><a href="#card">名片</a><a href="#color">色彩</a><a href="#font">字體</a></nav>
 <main>
   <p class="tip" style="margin-top:16px">SVG 是向量檔，放大不會糊，給設計師和印刷廠。PNG 是透明背景圖片，直接貼到簡報、LINE、社群。</p>
+  <p class="tip mobile-tip">手機按 PNG 會跳出分享選單，選「儲存影像」就會存進相簿。SVG 和 ZIP 會存到「檔案」。</p>
   <section id="logo">
   <h2>標準版 logo</h2>
   <p class="note">日常最常用的兩款。直式放方形版位（工作服、車門、頭像），橫式放長條版位（網站導覽列、封面、浮水印）。</p>
@@ -269,6 +271,30 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
     let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
     t.remove(); return ok;
+  }
+  const touch = matchMedia("(pointer:coarse)").matches && navigator.canShare;
+  const blobs = new Map();
+  function prefetch(a) {
+    if (blobs.has(a.href)) return;
+    blobs.set(a.href, fetch(a.href).then(r => r.blob()).then(b => new File([b], a.getAttribute("download"), { type: "image/png" })).catch(() => null));
+  }
+  if (touch) {
+    document.body.classList.add("share");
+    const pngs = [...document.querySelectorAll('a[download$=".png"]')];
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { prefetch(en.target); io.unobserve(en.target); } }), { rootMargin: "400px" });
+    pngs.forEach(a => io.observe(a));
+    document.addEventListener("click", async e => {
+      const a = e.target.closest('a[download$=".png"]');
+      if (!a) return;
+      e.preventDefault();
+      prefetch(a);
+      const file = await blobs.get(a.href);
+      if (file && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; }
+        catch (err) { if (err.name === "AbortError") return; }
+      }
+      location.href = a.href;
+    });
   }
   document.addEventListener("click", async e => {
     const b = e.target.closest("[data-hex]");
