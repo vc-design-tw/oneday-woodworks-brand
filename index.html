@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一日木工 品牌檔案下載</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root { --orange:#F25504; --blue:#009EDA; --cream:#FDE1A0; --ink:#111; --sub:#5b5b5b; --rule:#e6e6e6; --bg:#fff; }
+* { box-sizing:border-box; min-width:0 }
+html { scroll-padding-top:64px }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; overflow-x:clip; -webkit-text-size-adjust:100% }
+header { background:var(--orange); color:#fff; padding:40px 20px 0; overflow:hidden }
+.hero { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:24px; align-items:end }
+.hero h1 { font-size:clamp(32px,6vw,52px); line-height:1.05; margin:0 0 12px }
+.hero p { margin:0 0 20px; max-width:30em }
+.hero img { width:100%; max-width:380px; display:block; margin:0 auto -40px }
+.all { display:inline-flex; align-items:center; gap:8px; background:#000; color:#fff; text-decoration:none; font-weight:700; border-radius:999px; padding:12px 22px; margin-bottom:40px; min-height:44px }
+.all small { font-weight:400; opacity:.75 }
+nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--rule); display:flex; gap:4px; overflow-x:auto; padding:8px 16px; scrollbar-width:none }
+nav a { flex:none; color:var(--ink); text-decoration:none; font-size:14px; padding:8px 12px; border-radius:999px }
+nav a:hover, nav a:focus-visible { background:#f3f3f3 }
+main { max-width:1100px; margin:0 auto; padding:16px 20px 80px }
+section { padding-top:40px }
+h2 { font-size:26px; line-height:1.2; margin:0 0 6px }
+.note { color:var(--sub); margin:0 0 18px; max-width:42em }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px }
+.asset { border:1px solid var(--rule); border-radius:16px; padding:12px; display:flex; flex-direction:column }
+.pv { aspect-ratio:4/3; border-radius:10px; display:grid; place-items:center; padding:18px; background:#fff; border:1px solid var(--rule) }
+.pv.orange { background:var(--orange); border-color:var(--orange) } .pv.dark { background:#000; border-color:#000 }
+.pv img { max-width:100%; max-height:100%; object-fit:contain; display:block }
+.asset h3 { font-size:16px; margin:12px 4px 10px; flex:1 }
+.btns { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.btn { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:52px; border-radius:10px; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; line-height:1.2 }
+.btn + .btn { background:var(--orange) }
+.btn small { font-weight:400; font-size:12px; opacity:.8 }
+.btn:focus-visible, .sw:focus-visible, .cell:focus-visible, .all:focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+.swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px }
+.sw, .cell { font:inherit; color:inherit; text-align:left; background:#fff; border:1px solid var(--rule); border-radius:14px; padding:0; cursor:pointer; overflow:hidden; display:flex; flex-direction:column }
+.sw .chip { height:84px; background:var(--c); border-bottom:1px solid var(--rule) }
+.sw b { padding:10px 12px 0 }
+.hex { font-variant-numeric:tabular-nums; padding:0 12px; font-size:15px }
+.sw .role { color:var(--sub); font-size:13px; padding:0 12px 12px }
+.ramp { margin-top:22px }
+.ramp h3 { font-size:15px; margin:0 0 8px }
+.cells { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:6px }
+.cell .chip { height:48px; background:var(--c); border-bottom:1px solid var(--rule) }
+.cell .stop { font-size:12px; color:var(--sub); padding:6px 8px 0 }
+.cell .hex { font-size:13px; padding:0 8px 8px }
+.tip { color:var(--sub); font-size:14px; margin:0 0 14px }
+.fonts { border:1px solid var(--rule); border-radius:16px; padding:18px 20px }
+.fonts p { margin:0 0 6px }
+#toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:#000; color:#fff; padding:12px 20px; border-radius:999px; font-weight:700; opacity:0; pointer-events:none; transition:.2s; display:flex; gap:10px; align-items:center }
+#toast.on { opacity:1; transform:translate(-50%,0) }
+#toast i { width:18px; height:18px; border-radius:50%; background:var(--c); border:2px solid #fff }
+footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
+@media (max-width:640px) {
+  .hero { grid-template-columns:1fr; gap:0 } .hero img { max-width:220px; margin-bottom:-24px } .all { margin-bottom:24px }
+  .grid { grid-template-columns:1fr 1fr; gap:10px }
+  .asset { padding:8px } .pv { padding:10px } .asset h3 { font-size:14px }
+  .btns { grid-template-columns:1fr } .btn { min-height:44px }
+  .swatches { grid-template-columns:1fr 1fr }
+}
+@media (prefers-reduced-motion:reduce) { #toast { transition:none } }
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div>
+      <h1>一日木工<br>品牌檔案</h1>
+      <p>這頁的 logo、吉祥物和色碼都是定稿。點按鈕直接下載，手機也可以；點色塊會複製色碼。</p>
+      <a class="all" href="一日木工_品牌檔案_全部.zip" download>全部下載（ZIP）<small>4.4 MB</small></a>
+    </div>
+    <img src="files/一日木工_圓形徽章.svg" alt="一日木工圓形徽章">
+  </div>
+</header>
+<nav><a href="#logo">標準版 logo</a><a href="#full">完整版 logo</a><a href="#badge">圓形徽章與社群頭貼</a><a href="#bear">吉祥物　東東熊</a><a href="#type">字標</a><a href="#card">名片</a><a href="#color">色彩</a><a href="#font">字體</a></nav>
+<main>
+  <p class="tip" style="margin-top:16px">SVG 是向量檔，放大不會糊，給設計師和印刷廠。PNG 是透明背景圖片，直接貼到簡報、LINE、社群。</p>
+  <section id="logo">
+  <h2>標準版 logo</h2>
+  <p class="note">日常最常用的兩款。直式放方形版位（工作服、車門、頭像），橫式放長條版位（網站導覽列、封面、浮水印）。</p>
+  <div class="grid"><article class="asset">
+  <div class="pv light"><img src="files/一日木工_logo_標準版_直式.svg" alt="標準版　直式" loading="lazy"></div>
+  <h3>標準版　直式</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_logo_標準版_直式.svg" download="一日木工_logo_標準版_直式.svg">SVG<small>47 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_標準版_直式.png" download="一日木工_logo_標準版_直式.png">PNG<small>2400×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_logo_標準版_橫式.svg" alt="標準版　橫式" loading="lazy"></div>
+  <h3>標準版　橫式</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_logo_標準版_橫式.svg" download="一日木工_logo_標準版_橫式.svg">SVG<small>47 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_標準版_橫式.png" download="一日木工_logo_標準版_橫式.png">PNG<small>2400×892</small></a>
+  </div>
+</article></div>
+</section><section id="full">
+  <h2>完整版 logo</h2>
+  <p class="note">全身熊，給大尺寸用：報價單抬頭、施工公告、看板。建議最小寬度印刷 4 公分、螢幕 240 px。印黑白一定要用 mono 版。</p>
+  <div class="grid"><article class="asset">
+  <div class="pv light"><img src="files/一日木工_logo_完整版_直式.svg" alt="完整版　直式" loading="lazy"></div>
+  <h3>完整版　直式</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_logo_完整版_直式.svg" download="一日木工_logo_完整版_直式.svg">SVG<small>87 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_完整版_直式.png" download="一日木工_logo_完整版_直式.png">PNG<small>2400×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_logo_完整版_橫式.svg" alt="完整版　橫式" loading="lazy"></div>
+  <h3>完整版　橫式</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_logo_完整版_橫式.svg" download="一日木工_logo_完整版_橫式.svg">SVG<small>87 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_完整版_橫式.png" download="一日木工_logo_完整版_橫式.png">PNG<small>2400×961</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_logo_完整版_直式_黑白.svg" alt="完整版　直式　黑白印刷用" loading="lazy"></div>
+  <h3>完整版　直式　黑白印刷用</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_logo_完整版_直式_黑白.svg" download="一日木工_logo_完整版_直式_黑白.svg">SVG<small>83 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_完整版_直式_黑白.png" download="一日木工_logo_完整版_直式_黑白.png">PNG<small>2400×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_logo_完整版_橫式_黑白.svg" alt="完整版　橫式　黑白印刷用" loading="lazy"></div>
+  <h3>完整版　橫式　黑白印刷用</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_logo_完整版_橫式_黑白.svg" download="一日木工_logo_完整版_橫式_黑白.svg">SVG<small>83 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_完整版_橫式_黑白.png" download="一日木工_logo_完整版_橫式_黑白.png">PNG<small>2400×961</small></a>
+  </div>
+</article></div>
+</section><section id="badge">
+  <h2>圓形徽章與社群頭貼</h2>
+  <p class="note">徽章用在貼紙、包裝、印章；社群頭貼是 IG、LINE、Google 商家的大頭貼，上傳 PNG 即可。</p>
+  <div class="grid"><article class="asset">
+  <div class="pv light"><img src="files/一日木工_圓形徽章.svg" alt="圓形徽章" loading="lazy"></div>
+  <h3>圓形徽章</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_圓形徽章.svg" download="一日木工_圓形徽章.svg">SVG<small>120 KB</small></a>
+    <a class="btn" href="files/一日木工_圓形徽章.png" download="一日木工_圓形徽章.png">PNG<small>2400×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_社群頭貼.svg" alt="社群頭貼" loading="lazy"></div>
+  <h3>社群頭貼</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_社群頭貼.svg" download="一日木工_社群頭貼.svg">SVG<small>141 KB</small></a>
+    <a class="btn" href="files/一日木工_社群頭貼.png" download="一日木工_社群頭貼.png">PNG<small>2400×2400</small></a>
+  </div>
+</article></div>
+</section><section id="bear">
+  <h2>吉祥物　東東熊</h2>
+  <p class="note">三個姿勢。黑底版外框是白色，放在深色背景上用。</p>
+  <div class="grid"><article class="asset">
+  <div class="pv light"><img src="files/東東熊_扛木頭.svg" alt="扛木頭" loading="lazy"></div>
+  <h3>扛木頭</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_扛木頭.svg" download="東東熊_扛木頭.svg">SVG<small>44 KB</small></a>
+    <a class="btn" href="files/東東熊_扛木頭.png" download="東東熊_扛木頭.png">PNG<small>2399×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/東東熊_比讚.svg" alt="比讚" loading="lazy"></div>
+  <h3>比讚</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_比讚.svg" download="東東熊_比讚.svg">SVG<small>48 KB</small></a>
+    <a class="btn" href="files/東東熊_比讚.png" download="東東熊_比讚.png">PNG<small>1830×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv orange"><img src="files/東東熊_單色反白.svg" alt="單色反白（放彩色底）" loading="lazy"></div>
+  <h3>單色反白（放彩色底）</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_單色反白.svg" download="東東熊_單色反白.svg">SVG<small>41 KB</small></a>
+    <a class="btn" href="files/東東熊_單色反白.png" download="東東熊_單色反白.png">PNG<small>2399×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv dark"><img src="files/東東熊_扛木頭_黑底用.svg" alt="扛木頭　黑底用" loading="lazy"></div>
+  <h3>扛木頭　黑底用</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_扛木頭_黑底用.svg" download="東東熊_扛木頭_黑底用.svg">SVG<small>51 KB</small></a>
+    <a class="btn" href="files/東東熊_扛木頭_黑底用.png" download="東東熊_扛木頭_黑底用.png">PNG<small>2399×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv dark"><img src="files/東東熊_比讚_黑底用.svg" alt="比讚　黑底用" loading="lazy"></div>
+  <h3>比讚　黑底用</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_比讚_黑底用.svg" download="東東熊_比讚_黑底用.svg">SVG<small>68 KB</small></a>
+    <a class="btn" href="files/東東熊_比讚_黑底用.png" download="東東熊_比讚_黑底用.png">PNG<small>1840×2400</small></a>
+  </div>
+</article></div>
+</section><section id="type">
+  <h2>字標</h2>
+  <p class="note">手繪字標。外框版放彩色底，實心版放白底。</p>
+  <div class="grid"><article class="asset">
+  <div class="pv orange"><img src="files/一日木工_中文字標_外框.svg" alt="中文字標　外框" loading="lazy"></div>
+  <h3>中文字標　外框</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_中文字標_外框.svg" download="一日木工_中文字標_外框.svg">SVG<small>17 KB</small></a>
+    <a class="btn" href="files/一日木工_中文字標_外框.png" download="一日木工_中文字標_外框.png">PNG<small>2400×519</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_中文字標_實心.svg" alt="中文字標　實心" loading="lazy"></div>
+  <h3>中文字標　實心</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_中文字標_實心.svg" download="一日木工_中文字標_實心.svg">SVG<small>4 KB</small></a>
+    <a class="btn" href="files/一日木工_中文字標_實心.png" download="一日木工_中文字標_實心.png">PNG<small>2400×489</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_英文字標.svg" alt="英文字標" loading="lazy"></div>
+  <h3>英文字標</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_英文字標.svg" download="一日木工_英文字標.svg">SVG<small>38 KB</small></a>
+    <a class="btn" href="files/一日木工_英文字標.png" download="一日木工_英文字標.png">PNG<small>2400×138</small></a>
+  </div>
+</article></div>
+</section><section id="card">
+  <h2>名片</h2>
+  <p class="note">印刷尺寸 5.4 × 7.2 公分（直式）。送印請給印刷廠 SVG。</p>
+  <div class="grid"><article class="asset">
+  <div class="pv light"><img src="files/一日木工_名片_正面.svg" alt="名片　正面" loading="lazy"></div>
+  <h3>名片　正面</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_名片_正面.svg" download="一日木工_名片_正面.svg">SVG<small>83 KB</small></a>
+    <a class="btn" href="files/一日木工_名片_正面.png" download="一日木工_名片_正面.png">PNG<small>1800×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_名片_背面_吳庭宇.svg" alt="名片　背面　吳庭宇" loading="lazy"></div>
+  <h3>名片　背面　吳庭宇</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_名片_背面_吳庭宇.svg" download="一日木工_名片_背面_吳庭宇.svg">SVG<small>148 KB</small></a>
+    <a class="btn" href="files/一日木工_名片_背面_吳庭宇.png" download="一日木工_名片_背面_吳庭宇.png">PNG<small>1800×2400</small></a>
+  </div>
+</article><article class="asset">
+  <div class="pv light"><img src="files/一日木工_名片_背面_吳佩祈.svg" alt="名片　背面　吳佩祈" loading="lazy"></div>
+  <h3>名片　背面　吳佩祈</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_名片_背面_吳佩祈.svg" download="一日木工_名片_背面_吳佩祈.svg">SVG<small>147 KB</small></a>
+    <a class="btn" href="files/一日木工_名片_背面_吳佩祈.png" download="一日木工_名片_背面_吳佩祈.png">PNG<small>1800×2400</small></a>
+  </div>
+</article></div>
+</section>
+  <section id="color">
+    <h2>色彩</h2>
+    <p class="note">點色塊複製色碼。印刷請跟印刷廠說要對 HEX 色碼打樣。</p>
+    <div class="swatches"><button class="sw" data-hex="#F25504" style="--c:#F25504"><span class="chip"></span><b>橘</b><span class="hex">#F25504</span><span class="role">帽子、齒邊、品牌主色</span></button><button class="sw" data-hex="#009EDA" style="--c:#009EDA"><span class="chip"></span><b>藍</b><span class="hex">#009EDA</span><span class="role">吊帶褲</span></button><button class="sw" data-hex="#51B7EB" style="--c:#51B7EB"><span class="chip"></span><b>淺藍</b><span class="hex">#51B7EB</span><span class="role">徽章圓環</span></button><button class="sw" data-hex="#FDE1A0" style="--c:#FDE1A0"><span class="chip"></span><b>米黃</b><span class="hex">#FDE1A0</span><span class="role">木頭、口鼻、鞋子</span></button><button class="sw" data-hex="#AC5D01" style="--c:#AC5D01"><span class="chip"></span><b>咖啡</b><span class="hex">#AC5D01</span><span class="role">熊毛、深色字</span></button><button class="sw" data-hex="#000000" style="--c:#000000"><span class="chip"></span><b>黑</b><span class="hex">#000000</span><span class="role">線條、文字</span></button><button class="sw" data-hex="#FFFFFF" style="--c:#FFFFFF"><span class="chip"></span><b>白</b><span class="hex">#FFFFFF</span><span class="role">眼白、白字</span></button></div>
+    <div class="ramp"><h3>橘色</h3><div class="cells"><button class="cell" data-hex="#FFF2EB" style="--c:#FFF2EB"><span class="chip"></span><span class="stop">100</span><span class="hex">#FFF2EB</span></button><button class="cell" data-hex="#FFDCCC" style="--c:#FFDCCC"><span class="chip"></span><span class="stop">200</span><span class="hex">#FFDCCC</span></button><button class="cell" data-hex="#FFB799" style="--c:#FFB799"><span class="chip"></span><span class="stop">300</span><span class="hex">#FFB799</span></button><button class="cell" data-hex="#FF824F" style="--c:#FF824F"><span class="chip"></span><span class="stop">400</span><span class="hex">#FF824F</span></button><button class="cell" data-hex="#F25504" style="--c:#F25504"><span class="chip"></span><span class="stop">500</span><span class="hex">#F25504</span></button><button class="cell" data-hex="#BF3B00" style="--c:#BF3B00"><span class="chip"></span><span class="stop">600</span><span class="hex">#BF3B00</span></button><button class="cell" data-hex="#812000" style="--c:#812000"><span class="chip"></span><span class="stop">700</span><span class="hex">#812000</span></button></div></div><div class="ramp"><h3>藍色</h3><div class="cells"><button class="cell" data-hex="#E9F8FF" style="--c:#E9F8FF"><span class="chip"></span><span class="stop">100</span><span class="hex">#E9F8FF</span></button><button class="cell" data-hex="#C5EBFF" style="--c:#C5EBFF"><span class="chip"></span><span class="stop">200</span><span class="hex">#C5EBFF</span></button><button class="cell" data-hex="#91D5F9" style="--c:#91D5F9"><span class="chip"></span><span class="stop">300</span><span class="hex">#91D5F9</span></button><button class="cell" data-hex="#51B7EB" style="--c:#51B7EB"><span class="chip"></span><span class="stop">400</span><span class="hex">#51B7EB</span></button><button class="cell" data-hex="#009EDA" style="--c:#009EDA"><span class="chip"></span><span class="stop">500</span><span class="hex">#009EDA</span></button><button class="cell" data-hex="#0076AF" style="--c:#0076AF"><span class="chip"></span><span class="stop">600</span><span class="hex">#0076AF</span></button><button class="cell" data-hex="#014B79" style="--c:#014B79"><span class="chip"></span><span class="stop">700</span><span class="hex">#014B79</span></button></div></div><div class="ramp"><h3>木色</h3><div class="cells"><button class="cell" data-hex="#FFF4DB" style="--c:#FFF4DB"><span class="chip"></span><span class="stop">100</span><span class="hex">#FFF4DB</span></button><button class="cell" data-hex="#FDE1A0" style="--c:#FDE1A0"><span class="chip"></span><span class="stop">200</span><span class="hex">#FDE1A0</span></button><button class="cell" data-hex="#EBC47F" style="--c:#EBC47F"><span class="chip"></span><span class="stop">300</span><span class="hex">#EBC47F</span></button><button class="cell" data-hex="#D5A055" style="--c:#D5A055"><span class="chip"></span><span class="stop">400</span><span class="hex">#D5A055</span></button><button class="cell" data-hex="#C27E2F" style="--c:#C27E2F"><span class="chip"></span><span class="stop">500</span><span class="hex">#C27E2F</span></button><button class="cell" data-hex="#AC5D01" style="--c:#AC5D01"><span class="chip"></span><span class="stop">600</span><span class="hex">#AC5D01</span></button><button class="cell" data-hex="#6F3600" style="--c:#6F3600"><span class="chip"></span><span class="stop">700</span><span class="hex">#6F3600</span></button></div></div><div class="ramp"><h3>黑白</h3><div class="cells"><button class="cell" data-hex="#FFFFFF" style="--c:#FFFFFF"><span class="chip"></span><span class="stop">0</span><span class="hex">#FFFFFF</span></button><button class="cell" data-hex="#F3F3F3" style="--c:#F3F3F3"><span class="chip"></span><span class="stop">100</span><span class="hex">#F3F3F3</span></button><button class="cell" data-hex="#E1E1E1" style="--c:#E1E1E1"><span class="chip"></span><span class="stop">200</span><span class="hex">#E1E1E1</span></button><button class="cell" data-hex="#C7C7C7" style="--c:#C7C7C7"><span class="chip"></span><span class="stop">300</span><span class="hex">#C7C7C7</span></button><button class="cell" data-hex="#A8A8A8" style="--c:#A8A8A8"><span class="chip"></span><span class="stop">400</span><span class="hex">#A8A8A8</span></button><button class="cell" data-hex="#868686" style="--c:#868686"><span class="chip"></span><span class="stop">500</span><span class="hex">#868686</span></button><button class="cell" data-hex="#666666" style="--c:#666666"><span class="chip"></span><span class="stop">600</span><span class="hex">#666666</span></button><button class="cell" data-hex="#484848" style="--c:#484848"><span class="chip"></span><span class="stop">700</span><span class="hex">#484848</span></button><button class="cell" data-hex="#292929" style="--c:#292929"><span class="chip"></span><span class="stop">800</span><span class="hex">#292929</span></button><button class="cell" data-hex="#000000" style="--c:#000000"><span class="chip"></span><span class="stop">900</span><span class="hex">#000000</span></button></div></div>
+  </section>
+  <section id="font">
+    <h2>字體</h2>
+    <div class="fonts">
+      <p><b>logo 的中英文字是手繪字標</b>，請直接用上面的字標檔，不要用字型重打。</p>
+      <p><b>其他文字用 PingFang TC（蘋方）</b>：標題 Semibold，內文 Regular。Windows、Android 沒有蘋方，用思源黑體（Noto Sans TC）替代。</p>
+    </div>
+  </section>
+</main>
+<footer>一日木工 One Day Woodworks　品牌檔案</footer>
+<div id="toast" role="status" aria-live="polite"><i></i><span></span></div>
+<script>
+{
+  const toast = document.getElementById("toast");
+  let timer;
+  function show(hex, ok) {
+    toast.style.setProperty("--c", hex);
+    toast.querySelector("span").textContent = ok ? "已複製 " + hex : hex + "（請長按選取複製）";
+    toast.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("on"), 1600);
+  }
+  function fallback(text) {
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); return ok;
+  }
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-hex]");
+    if (!b) return;
+    const hex = b.dataset.hex;
+    let ok = false;
+    try { await navigator.clipboard.writeText(hex); ok = true; } catch (err) { ok = fallback(hex); }
+    show(hex, ok);
+  });
+}
+</script>
+</body>
+</html>
