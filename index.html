@@ -29,14 +29,14 @@ h2 { font-size:26px; line-height:1.2; margin:0 0 6px }
 .note { color:var(--sub); margin:0 0 18px; max-width:42em }
 .sub { font-size:18px; margin:28px 0 12px } .grid:empty { display:none }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px }
-.asset { border:1px solid var(--rule); border-radius:16px; padding:12px; display:flex; flex-direction:column }
+.asset { --pad:12px; position:relative; border:1px solid var(--rule); border-radius:16px; padding:var(--pad); display:flex; flex-direction:column }
 .pv { aspect-ratio:4/3; border-radius:10px; display:grid; place-items:center; padding:18px; background:#fff; border:1px solid var(--rule) }
 .pv.orange { background:var(--orange); border-color:var(--orange) } .pv.blue { background:var(--blue); border-color:var(--blue) } .pv.dark { background:#000; border-color:#000 } .pv.grey { background:#ececec; border-color:#ececec }
 .pv img { max-width:100%; max-height:100%; object-fit:contain; display:block }
-.var { display:contents } .var[hidden] { display:none } .pv { order:0 } .asset h3 { order:1 } .seg { order:2 } .btns { order:3; margin-top:auto }
-.seg { display:flex; gap:6px; margin:0 0 12px }
-.seg button { font:inherit; font-size:14px; min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--rule); background:#fff; color:var(--ink); cursor:pointer }
-.seg button[aria-pressed=true] { background:#000; color:#fff; border-color:#000 }
+.var { display:contents } .var[hidden] { display:none } .pv { order:0 } .asset h3 { order:1; margin-top:auto !important } .btns { order:3 }
+.seg { position:absolute; z-index:1; top:calc(var(--pad) + 10px); right:calc(var(--pad) + 10px); display:flex; gap:8px; padding:5px; border-radius:999px; background:rgba(255,255,255,.9); box-shadow:0 1px 4px rgba(0,0,0,.15) }
+.seg button { width:24px; height:24px; padding:0; border-radius:50%; border:1px solid rgba(0,0,0,.25); background:var(--dot); cursor:pointer }
+.seg button[aria-pressed=true] { box-shadow:0 0 0 2px #fff, 0 0 0 4px #111 }
 .asset h3 { font-size:16px; margin:12px 4px 10px }
 .btns { display:grid; grid-template-columns:1fr 1fr; gap:8px }
 .btn { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:52px; border-radius:10px; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; line-height:1.2 }
@@ -68,7 +68,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
 @media (max-width:640px) {
   .hero { grid-template-columns:1fr; gap:0 } header { padding-top:40px } .bear { max-width:360px; aspect-ratio:1/0.74; margin-top:28px } .all { margin-bottom:24px }
   .grid { grid-template-columns:1fr 1fr; gap:10px }
-  .asset { padding:8px } .pv { padding:10px } .asset h3 { font-size:14px }
+  .asset { --pad:8px; padding:8px } .pv { padding:10px } .asset h3 { font-size:14px }
   .btns { grid-template-columns:1fr } .btn { min-height:44px }
   .swatches { grid-template-columns:1fr 1fr }
 }
@@ -81,7 +81,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <div>
       <h1>一日木工<br>品牌檔案</h1>
       <p>這頁的 logo、吉祥物和色碼都是定稿。點按鈕直接下載，手機也可以；點色塊會複製色碼。</p>
-      <a class="all" href="一日木工_品牌檔案_全部.zip" download>全部下載（ZIP）<small>8.9 MB</small></a>
+      <a class="all" href="一日木工_品牌檔案_全部.zip" download>全部下載（ZIP）<small>9.0 MB</small></a>
     </div>
     <div class="bear"><img src="files/東東熊_扛木頭.svg" alt="東東熊扛著木頭"></div>
   </div>
@@ -93,7 +93,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
   <section id="logo">
   <h2>標準版 logo</h2>
   <p class="note">日常最常用的兩款。直式放方形版位（工作服、車門、頭像），橫式放長條版位（網站導覽列、封面、浮水印）。</p>
-  <div class="grid"><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+  <div class="grid"><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_logo_標準版_直式.svg" alt="標準版　直式 白底用" loading="lazy"></div>
   <h3>標準版　直式</h3>
   <div class="btns">
@@ -104,10 +104,10 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
   <div class="pv dark"><img src="files/一日木工_logo_標準版_直式_黑底.svg" alt="標準版　直式 黑底用" loading="lazy"></div>
   <h3>標準版　直式</h3>
   <div class="btns">
-    <a class="btn" href="files/一日木工_logo_標準版_直式_黑底.svg" download="一日木工_logo_標準版_直式_黑底.svg">SVG<small>47 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_標準版_直式_黑底.svg" download="一日木工_logo_標準版_直式_黑底.svg">SVG<small>91 KB</small></a>
     <a class="btn" href="files/一日木工_logo_標準版_直式_黑底.png" download="一日木工_logo_標準版_直式_黑底.png">PNG<small>2400×2400</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_logo_標準版_橫式.svg" alt="標準版　橫式 白底用" loading="lazy"></div>
   <h3>標準版　橫式</h3>
   <div class="btns">
@@ -118,14 +118,14 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
   <div class="pv dark"><img src="files/一日木工_logo_標準版_橫式_黑底.svg" alt="標準版　橫式 黑底用" loading="lazy"></div>
   <h3>標準版　橫式</h3>
   <div class="btns">
-    <a class="btn" href="files/一日木工_logo_標準版_橫式_黑底.svg" download="一日木工_logo_標準版_橫式_黑底.svg">SVG<small>47 KB</small></a>
+    <a class="btn" href="files/一日木工_logo_標準版_橫式_黑底.svg" download="一日木工_logo_標準版_橫式_黑底.svg">SVG<small>91 KB</small></a>
     <a class="btn" href="files/一日木工_logo_標準版_橫式_黑底.png" download="一日木工_logo_標準版_橫式_黑底.png">PNG<small>2400×892</small></a>
   </div>
 </div></article></div>
 </section><section id="full">
   <h2>完整版 logo</h2>
   <p class="note">全身熊，給大尺寸用：報價單抬頭、施工公告、看板。建議最小寬度印刷 4 公分、螢幕 240 px。印黑白一定要用 mono 版。</p>
-  <div class="grid"><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+  <div class="grid"><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_logo_完整版_直式.svg" alt="完整版　直式 白底用" loading="lazy"></div>
   <h3>完整版　直式</h3>
   <div class="btns">
@@ -139,7 +139,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/一日木工_logo_完整版_直式_黑底.svg" download="一日木工_logo_完整版_直式_黑底.svg">SVG<small>94 KB</small></a>
     <a class="btn" href="files/一日木工_logo_完整版_直式_黑底.png" download="一日木工_logo_完整版_直式_黑底.png">PNG<small>2400×2400</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_logo_完整版_橫式.svg" alt="完整版　橫式 白底用" loading="lazy"></div>
   <h3>完整版　橫式</h3>
   <div class="btns">
@@ -153,7 +153,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/一日木工_logo_完整版_橫式_黑底.svg" download="一日木工_logo_完整版_橫式_黑底.svg">SVG<small>94 KB</small></a>
     <a class="btn" href="files/一日木工_logo_完整版_橫式_黑底.png" download="一日木工_logo_完整版_橫式_黑底.png">PNG<small>2400×961</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_logo_完整版_直式_黑白.svg" alt="完整版　直式　黑白印刷用 白底用" loading="lazy"></div>
   <h3>完整版　直式　黑白印刷用</h3>
   <div class="btns">
@@ -167,7 +167,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/一日木工_logo_完整版_直式_黑白_黑底.svg" download="一日木工_logo_完整版_直式_黑白_黑底.svg">SVG<small>83 KB</small></a>
     <a class="btn" href="files/一日木工_logo_完整版_直式_黑白_黑底.png" download="一日木工_logo_完整版_直式_黑白_黑底.png">PNG<small>2400×2400</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_logo_完整版_橫式_黑白.svg" alt="完整版　橫式　黑白印刷用 白底用" loading="lazy"></div>
   <h3>完整版　橫式　黑白印刷用</h3>
   <div class="btns">
@@ -256,7 +256,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/東東熊_扛木頭_黑底用.svg" download="東東熊_扛木頭_黑底用.svg">SVG<small>51 KB</small></a>
     <a class="btn" href="files/東東熊_扛木頭_黑底用.png" download="東東熊_扛木頭_黑底用.png">PNG<small>2399×2400</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">黑</button><button type="button" aria-pressed="false">橘</button><button type="button" aria-pressed="false">藍</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="黑" title="黑" style="--dot:#000"></button><button type="button" aria-pressed="false" aria-label="橘" title="橘" style="--dot:#F25504"></button><button type="button" aria-pressed="false" aria-label="藍" title="藍" style="--dot:#009EDA"></button></div><div class="var">
   <div class="pv dark"><img src="files/東東熊_單色反白_黑.svg" alt="扛木頭　單色反白 黑" loading="lazy"></div>
   <h3>扛木頭　單色反白</h3>
   <div class="btns">
@@ -291,7 +291,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/東東熊_比讚_黑底用.svg" download="東東熊_比讚_黑底用.svg">SVG<small>68 KB</small></a>
     <a class="btn" href="files/東東熊_比讚_黑底用.png" download="東東熊_比讚_黑底用.png">PNG<small>1840×2400</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">黑</button><button type="button" aria-pressed="false">橘</button><button type="button" aria-pressed="false">藍</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="黑" title="黑" style="--dot:#000"></button><button type="button" aria-pressed="false" aria-label="橘" title="橘" style="--dot:#F25504"></button><button type="button" aria-pressed="false" aria-label="藍" title="藍" style="--dot:#009EDA"></button></div><div class="var">
   <div class="pv dark"><img src="files/東東熊_比讚_單色反白_黑.svg" alt="比讚　單色反白 黑" loading="lazy"></div>
   <h3>比讚　單色反白</h3>
   <div class="btns">
@@ -316,7 +316,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
 </section><section id="type">
   <h2>字標</h2>
   <p class="note">手繪字標。每款都可切換白底用、黑底用。</p>
-  <div class="grid"><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+  <div class="grid"><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_中文字標_外框.svg" alt="中文字標　外框 白底用" loading="lazy"></div>
   <h3>中文字標　外框</h3>
   <div class="btns">
@@ -330,7 +330,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/一日木工_中文字標_外框_黑底.svg" download="一日木工_中文字標_外框_黑底.svg">SVG<small>17 KB</small></a>
     <a class="btn" href="files/一日木工_中文字標_外框_黑底.png" download="一日木工_中文字標_外框_黑底.png">PNG<small>2400×519</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_中文字標_實心.svg" alt="中文字標　實心 白底用" loading="lazy"></div>
   <h3>中文字標　實心</h3>
   <div class="btns">
@@ -344,7 +344,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/一日木工_中文字標_實心_黑底.svg" download="一日木工_中文字標_實心_黑底.svg">SVG<small>4 KB</small></a>
     <a class="btn" href="files/一日木工_中文字標_實心_黑底.png" download="一日木工_中文字標_實心_黑底.png">PNG<small>2400×489</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button><button type="button" aria-pressed="false">品牌橘</button></div><div class="var">
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true" aria-label="白底用" title="白底用" style="--dot:#fff"></button><button type="button" aria-pressed="false" aria-label="黑底用" title="黑底用" style="--dot:#000"></button><button type="button" aria-pressed="false" aria-label="品牌橘" title="品牌橘" style="--dot:#F25504"></button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_英文字標.svg" alt="英文字標 白底用" loading="lazy"></div>
   <h3>英文字標</h3>
   <div class="btns">
