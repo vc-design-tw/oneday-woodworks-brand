@@ -14,7 +14,7 @@ header { background:var(--orange); color:#fff; padding:40px 20px 0; overflow:hid
 .hero { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:24px; align-items:end }
 .hero h1 { font-size:clamp(32px,6vw,52px); line-height:1.05; margin:0 0 12px }
 .hero p { margin:0 0 20px; max-width:30em }
-.hero img { width:100%; max-width:380px; display:block; margin:0 auto -40px }
+.hero img { width:100%; max-width:380px; display:block; margin:0 auto 24px }
 .all { display:inline-flex; align-items:center; gap:8px; background:#000; color:#fff; text-decoration:none; font-weight:700; border-radius:999px; padding:12px 22px; margin-bottom:40px; min-height:44px }
 .all small { font-weight:400; opacity:.75 }
 nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--rule); display:flex; gap:4px; overflow-x:auto; padding:8px 16px; scrollbar-width:none }
@@ -55,7 +55,7 @@ h2 { font-size:26px; line-height:1.2; margin:0 0 6px }
 #toast i { width:18px; height:18px; border-radius:50%; background:var(--c); border:2px solid #fff }
 footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
 @media (max-width:640px) {
-  .hero { grid-template-columns:1fr; gap:0 } .hero img { max-width:220px; margin-bottom:-24px } .all { margin-bottom:24px }
+  .hero { grid-template-columns:1fr; gap:0 } .hero img { max-width:220px; margin-bottom:20px } .all { margin-bottom:24px }
   .grid { grid-template-columns:1fr 1fr; gap:10px }
   .asset { padding:8px } .pv { padding:10px } .asset h3 { font-size:14px }
   .btns { grid-template-columns:1fr } .btn { min-height:44px }
@@ -72,7 +72,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
       <p>這頁的 logo、吉祥物和色碼都是定稿。點按鈕直接下載，手機也可以；點色塊會複製色碼。</p>
       <a class="all" href="一日木工_品牌檔案_全部.zip" download>全部下載（ZIP）<small>4.4 MB</small></a>
     </div>
-    <img src="files/一日木工_圓形徽章.svg" alt="一日木工圓形徽章">
+    <img src="files/東東熊_扛木頭.svg" alt="東東熊扛著木頭">
   </div>
 </header>
 <nav><a href="#logo">標準版 logo</a><a href="#full">完整版 logo</a><a href="#badge">圓形徽章與社群頭貼</a><a href="#bear">吉祥物　東東熊</a><a href="#type">字標</a><a href="#card">名片</a><a href="#color">色彩</a><a href="#font">字體</a></nav>
