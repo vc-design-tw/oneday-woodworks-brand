@@ -8,7 +8,8 @@
 <style>
 :root { --orange:#F25504; --blue:#009EDA; --cream:#FDE1A0; --ink:#111; --sub:#5b5b5b; --rule:#e6e6e6; --bg:#fff; }
 * { box-sizing:border-box; min-width:0 }
-html { scroll-padding-top:64px }
+html { scroll-padding-top:64px; scroll-behavior:smooth }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
 body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; overflow-x:clip; -webkit-text-size-adjust:100% }
 header { background:var(--orange); color:#fff; padding:40px 20px 0; overflow:hidden }
 .hero { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:24px; align-items:end }
@@ -26,6 +27,7 @@ main { max-width:1100px; margin:0 auto; padding:16px 20px 80px }
 section { padding-top:40px }
 h2 { font-size:26px; line-height:1.2; margin:0 0 6px }
 .note { color:var(--sub); margin:0 0 18px; max-width:42em }
+.sub { font-size:18px; margin:28px 0 12px } .grid:empty { display:none }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px }
 .asset { border:1px solid var(--rule); border-radius:16px; padding:12px; display:flex; flex-direction:column }
 .pv { aspect-ratio:4/3; border-radius:10px; display:grid; place-items:center; padding:18px; background:#fff; border:1px solid var(--rule) }
@@ -79,7 +81,7 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <div>
       <h1>一日木工<br>品牌檔案</h1>
       <p>這頁的 logo、吉祥物和色碼都是定稿。點按鈕直接下載，手機也可以；點色塊會複製色碼。</p>
-      <a class="all" href="一日木工_品牌檔案_全部.zip" download>全部下載（ZIP）<small>7.7 MB</small></a>
+      <a class="all" href="一日木工_品牌檔案_全部.zip" download>全部下載（ZIP）<small>8.9 MB</small></a>
     </div>
     <div class="bear"><img src="files/東東熊_扛木頭.svg" alt="東東熊扛著木頭"></div>
   </div>
@@ -239,41 +241,13 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
 </div></article></div>
 </section><section id="bear">
   <h2>吉祥物　東東熊</h2>
-  <p class="note">三個姿勢。黑底版外框是白色，放在深色背景上用。</p>
-  <div class="grid"><article class="asset"><div class="var">
+  <p class="note">兩個姿勢，各有彩色、黑底用、單色反白三種。黑底用外框是白色，放在深色背景上用。</p>
+  <div class="grid"></div><h3 class="sub">扛木頭</h3><div class="grid"><article class="asset"><div class="var">
   <div class="pv light"><img src="files/東東熊_扛木頭.svg" alt="扛木頭 " loading="lazy"></div>
   <h3>扛木頭</h3>
   <div class="btns">
     <a class="btn" href="files/東東熊_扛木頭.svg" download="東東熊_扛木頭.svg">SVG<small>44 KB</small></a>
     <a class="btn" href="files/東東熊_扛木頭.png" download="東東熊_扛木頭.png">PNG<small>2399×2400</small></a>
-  </div>
-</div></article><article class="asset"><div class="var">
-  <div class="pv light"><img src="files/東東熊_比讚.svg" alt="比讚 " loading="lazy"></div>
-  <h3>比讚</h3>
-  <div class="btns">
-    <a class="btn" href="files/東東熊_比讚.svg" download="東東熊_比讚.svg">SVG<small>48 KB</small></a>
-    <a class="btn" href="files/東東熊_比讚.png" download="東東熊_比讚.png">PNG<small>1830×2400</small></a>
-  </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">黑</button><button type="button" aria-pressed="false">橘</button><button type="button" aria-pressed="false">藍</button></div><div class="var">
-  <div class="pv dark"><img src="files/東東熊_單色反白_黑.svg" alt="單色反白（線條跟底色同色） 黑" loading="lazy"></div>
-  <h3>單色反白（線條跟底色同色）</h3>
-  <div class="btns">
-    <a class="btn" href="files/東東熊_單色反白_黑.svg" download="東東熊_單色反白_黑.svg">SVG<small>41 KB</small></a>
-    <a class="btn" href="files/東東熊_單色反白_黑.png" download="東東熊_單色反白_黑.png">PNG<small>2399×2400</small></a>
-  </div>
-</div><div class="var" hidden>
-  <div class="pv orange"><img src="files/東東熊_單色反白_橘.svg" alt="單色反白（線條跟底色同色） 橘" loading="lazy"></div>
-  <h3>單色反白（線條跟底色同色）</h3>
-  <div class="btns">
-    <a class="btn" href="files/東東熊_單色反白_橘.svg" download="東東熊_單色反白_橘.svg">SVG<small>41 KB</small></a>
-    <a class="btn" href="files/東東熊_單色反白_橘.png" download="東東熊_單色反白_橘.png">PNG<small>2399×2400</small></a>
-  </div>
-</div><div class="var" hidden>
-  <div class="pv blue"><img src="files/東東熊_單色反白_藍.svg" alt="單色反白（線條跟底色同色） 藍" loading="lazy"></div>
-  <h3>單色反白（線條跟底色同色）</h3>
-  <div class="btns">
-    <a class="btn" href="files/東東熊_單色反白_藍.svg" download="東東熊_單色反白_藍.svg">SVG<small>41 KB</small></a>
-    <a class="btn" href="files/東東熊_單色反白_藍.png" download="東東熊_單色反白_藍.png">PNG<small>2399×2400</small></a>
   </div>
 </div></article><article class="asset"><div class="var">
   <div class="pv dark"><img src="files/東東熊_扛木頭_黑底用.svg" alt="扛木頭　黑底用 " loading="lazy"></div>
@@ -282,6 +256,34 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/東東熊_扛木頭_黑底用.svg" download="東東熊_扛木頭_黑底用.svg">SVG<small>51 KB</small></a>
     <a class="btn" href="files/東東熊_扛木頭_黑底用.png" download="東東熊_扛木頭_黑底用.png">PNG<small>2399×2400</small></a>
   </div>
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">黑</button><button type="button" aria-pressed="false">橘</button><button type="button" aria-pressed="false">藍</button></div><div class="var">
+  <div class="pv dark"><img src="files/東東熊_單色反白_黑.svg" alt="扛木頭　單色反白 黑" loading="lazy"></div>
+  <h3>扛木頭　單色反白</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_單色反白_黑.svg" download="東東熊_單色反白_黑.svg">SVG<small>41 KB</small></a>
+    <a class="btn" href="files/東東熊_單色反白_黑.png" download="東東熊_單色反白_黑.png">PNG<small>2399×2400</small></a>
+  </div>
+</div><div class="var" hidden>
+  <div class="pv orange"><img src="files/東東熊_單色反白_橘.svg" alt="扛木頭　單色反白 橘" loading="lazy"></div>
+  <h3>扛木頭　單色反白</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_單色反白_橘.svg" download="東東熊_單色反白_橘.svg">SVG<small>41 KB</small></a>
+    <a class="btn" href="files/東東熊_單色反白_橘.png" download="東東熊_單色反白_橘.png">PNG<small>2399×2400</small></a>
+  </div>
+</div><div class="var" hidden>
+  <div class="pv blue"><img src="files/東東熊_單色反白_藍.svg" alt="扛木頭　單色反白 藍" loading="lazy"></div>
+  <h3>扛木頭　單色反白</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_單色反白_藍.svg" download="東東熊_單色反白_藍.svg">SVG<small>41 KB</small></a>
+    <a class="btn" href="files/東東熊_單色反白_藍.png" download="東東熊_單色反白_藍.png">PNG<small>2399×2400</small></a>
+  </div>
+</div></article></div><h3 class="sub">比讚</h3><div class="grid"><article class="asset"><div class="var">
+  <div class="pv light"><img src="files/東東熊_比讚.svg" alt="比讚 " loading="lazy"></div>
+  <h3>比讚</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_比讚.svg" download="東東熊_比讚.svg">SVG<small>48 KB</small></a>
+    <a class="btn" href="files/東東熊_比讚.png" download="東東熊_比讚.png">PNG<small>1830×2400</small></a>
+  </div>
 </div></article><article class="asset"><div class="var">
   <div class="pv dark"><img src="files/東東熊_比讚_黑底用.svg" alt="比讚　黑底用 " loading="lazy"></div>
   <h3>比讚　黑底用</h3>
@@ -289,25 +291,60 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/東東熊_比讚_黑底用.svg" download="東東熊_比讚_黑底用.svg">SVG<small>68 KB</small></a>
     <a class="btn" href="files/東東熊_比讚_黑底用.png" download="東東熊_比讚_黑底用.png">PNG<small>1840×2400</small></a>
   </div>
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">黑</button><button type="button" aria-pressed="false">橘</button><button type="button" aria-pressed="false">藍</button></div><div class="var">
+  <div class="pv dark"><img src="files/東東熊_比讚_單色反白_黑.svg" alt="比讚　單色反白 黑" loading="lazy"></div>
+  <h3>比讚　單色反白</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_比讚_單色反白_黑.svg" download="東東熊_比讚_單色反白_黑.svg">SVG<small>68 KB</small></a>
+    <a class="btn" href="files/東東熊_比讚_單色反白_黑.png" download="東東熊_比讚_單色反白_黑.png">PNG<small>1840×2400</small></a>
+  </div>
+</div><div class="var" hidden>
+  <div class="pv orange"><img src="files/東東熊_比讚_單色反白_橘.svg" alt="比讚　單色反白 橘" loading="lazy"></div>
+  <h3>比讚　單色反白</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_比讚_單色反白_橘.svg" download="東東熊_比讚_單色反白_橘.svg">SVG<small>68 KB</small></a>
+    <a class="btn" href="files/東東熊_比讚_單色反白_橘.png" download="東東熊_比讚_單色反白_橘.png">PNG<small>1840×2400</small></a>
+  </div>
+</div><div class="var" hidden>
+  <div class="pv blue"><img src="files/東東熊_比讚_單色反白_藍.svg" alt="比讚　單色反白 藍" loading="lazy"></div>
+  <h3>比讚　單色反白</h3>
+  <div class="btns">
+    <a class="btn" href="files/東東熊_比讚_單色反白_藍.svg" download="東東熊_比讚_單色反白_藍.svg">SVG<small>68 KB</small></a>
+    <a class="btn" href="files/東東熊_比讚_單色反白_藍.png" download="東東熊_比讚_單色反白_藍.png">PNG<small>1840×2400</small></a>
+  </div>
 </div></article></div>
 </section><section id="type">
   <h2>字標</h2>
-  <p class="note">手繪字標。外框版是白字黑框，實心版是黑字。</p>
-  <div class="grid"><article class="asset"><div class="var">
-  <div class="pv light"><img src="files/一日木工_中文字標_外框.svg" alt="中文字標　外框 " loading="lazy"></div>
+  <p class="note">手繪字標。每款都可切換白底用、黑底用。</p>
+  <div class="grid"><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+  <div class="pv light"><img src="files/一日木工_中文字標_外框.svg" alt="中文字標　外框 白底用" loading="lazy"></div>
   <h3>中文字標　外框</h3>
   <div class="btns">
     <a class="btn" href="files/一日木工_中文字標_外框.svg" download="一日木工_中文字標_外框.svg">SVG<small>17 KB</small></a>
     <a class="btn" href="files/一日木工_中文字標_外框.png" download="一日木工_中文字標_外框.png">PNG<small>2400×519</small></a>
   </div>
-</div></article><article class="asset"><div class="var">
-  <div class="pv light"><img src="files/一日木工_中文字標_實心.svg" alt="中文字標　實心 " loading="lazy"></div>
+</div><div class="var" hidden>
+  <div class="pv dark"><img src="files/一日木工_中文字標_外框_黑底.svg" alt="中文字標　外框 黑底用" loading="lazy"></div>
+  <h3>中文字標　外框</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_中文字標_外框_黑底.svg" download="一日木工_中文字標_外框_黑底.svg">SVG<small>17 KB</small></a>
+    <a class="btn" href="files/一日木工_中文字標_外框_黑底.png" download="一日木工_中文字標_外框_黑底.png">PNG<small>2400×519</small></a>
+  </div>
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">白底用</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
+  <div class="pv light"><img src="files/一日木工_中文字標_實心.svg" alt="中文字標　實心 白底用" loading="lazy"></div>
   <h3>中文字標　實心</h3>
   <div class="btns">
     <a class="btn" href="files/一日木工_中文字標_實心.svg" download="一日木工_中文字標_實心.svg">SVG<small>4 KB</small></a>
     <a class="btn" href="files/一日木工_中文字標_實心.png" download="一日木工_中文字標_實心.png">PNG<small>2400×489</small></a>
   </div>
-</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">黑</button><button type="button" aria-pressed="false">橘</button></div><div class="var">
+</div><div class="var" hidden>
+  <div class="pv dark"><img src="files/一日木工_中文字標_實心_黑底.svg" alt="中文字標　實心 黑底用" loading="lazy"></div>
+  <h3>中文字標　實心</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_中文字標_實心_黑底.svg" download="一日木工_中文字標_實心_黑底.svg">SVG<small>4 KB</small></a>
+    <a class="btn" href="files/一日木工_中文字標_實心_黑底.png" download="一日木工_中文字標_實心_黑底.png">PNG<small>2400×489</small></a>
+  </div>
+</div></article><article class="asset"><div class="seg" role="group" aria-label="顏色"><button type="button" aria-pressed="true">黑</button><button type="button" aria-pressed="false">橘</button><button type="button" aria-pressed="false">黑底用</button></div><div class="var">
   <div class="pv light"><img src="files/一日木工_英文字標.svg" alt="英文字標 黑" loading="lazy"></div>
   <h3>英文字標</h3>
   <div class="btns">
@@ -321,6 +358,13 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
     <a class="btn" href="files/一日木工_英文字標_橘.svg" download="一日木工_英文字標_橘.svg">SVG<small>38 KB</small></a>
     <a class="btn" href="files/一日木工_英文字標_橘.png" download="一日木工_英文字標_橘.png">PNG<small>2400×138</small></a>
   </div>
+</div><div class="var" hidden>
+  <div class="pv dark"><img src="files/一日木工_英文字標_黑底.svg" alt="英文字標 黑底用" loading="lazy"></div>
+  <h3>英文字標</h3>
+  <div class="btns">
+    <a class="btn" href="files/一日木工_英文字標_黑底.svg" download="一日木工_英文字標_黑底.svg">SVG<small>38 KB</small></a>
+    <a class="btn" href="files/一日木工_英文字標_黑底.png" download="一日木工_英文字標_黑底.png">PNG<small>2400×138</small></a>
+  </div>
 </div></article></div>
 </section><section id="card">
   <h2>名片</h2>
@@ -330,14 +374,14 @@ footer { text-align:center; color:var(--sub); font-size:13px; padding:24px }
   <h3>名片　正反合併　吳庭宇</h3>
   <div class="btns one">
     
-    <a class="btn" href="files/一日木工_名片_正反_吳庭宇.png" download="一日木工_名片_正反_吳庭宇.png">PNG<small>2400×1543</small></a>
+    <a class="btn" href="files/一日木工_名片_正反_吳庭宇.png" download="一日木工_名片_正反_吳庭宇.png">PNG<small>2400×1600</small></a>
   </div>
 </div></article><article class="asset wide"><div class="var">
   <div class="pv grey"><img src="files/一日木工_名片_正反_吳佩祈.png" alt="名片　正反合併　吳佩祈 " loading="lazy"></div>
   <h3>名片　正反合併　吳佩祈</h3>
   <div class="btns one">
     
-    <a class="btn" href="files/一日木工_名片_正反_吳佩祈.png" download="一日木工_名片_正反_吳佩祈.png">PNG<small>2400×1543</small></a>
+    <a class="btn" href="files/一日木工_名片_正反_吳佩祈.png" download="一日木工_名片_正反_吳佩祈.png">PNG<small>2400×1600</small></a>
   </div>
 </div></article><article class="asset"><div class="var">
   <div class="pv grey"><img src="files/一日木工_名片_正面.png" alt="名片　正面 " loading="lazy"></div>
